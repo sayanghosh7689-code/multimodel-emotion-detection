@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multimodal Emotion Prototype</title>
+<style>:root{--bg:#f6f7f9;--cd:#fff;--tx:#1c2430;--mu:#667085;--ac:#7a3fe0;--bd:#e3e7ee}@media(prefers-color-scheme:dark){:root{--bg:#14171c;--cd:#1d2128;--tx:#e8ebf0;--mu:#9aa4b2;--bd:#2c323c}}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--tx)}main{max-width:780px;margin:auto;padding:20px}h1{font-size:1.4rem}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}input,textarea,button{font:inherit;width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}.mu{color:var(--mu);font-size:.88rem}.bar{height:7px;background:var(--bd);border-radius:4px;margin:2px 0 6px}.bar i{display:block;height:7px;border-radius:4px;background:var(--ac)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.w{color:#c98a00}</style></head><body><main>
+<h1>Multimodal Emotion-Label Prototype</h1><p class="mu">Research prototype. Predicts dataset-style expression labels, not true feelings. Use any subset of inputs (try files from <code>samples/</code>).</p>
+<div class="card">Face image (png/jpg)<input type="file" id="img" accept="image/*"><img id="pv" width="96" hidden>
+Voice clip (.wav)<input type="file" id="aud" accept=".wav,audio/wav">Text<textarea id="txt" rows="2" placeholder="e.g. i am so happy today"></textarea><button id="go">Predict</button></div>
+<div id="res"></div></main><script>
+const $=i=>document.getElementById(i);$('img').onchange=e=>{const f=e.target.files[0];if(f){$('pv').src=URL.createObjectURL(f);$('pv').hidden=false}};
+const box=(t,o)=>`<div class="card"><b>${t}</b>: ${o.label} <span class="mu">conf ${Math.round(o.confidence*100)}% · uncertainty ${o.uncertainty}</span>${Object.entries(o.probabilities).map(([k,v])=>`<div class="mu">${k} ${Math.round(v*100)}%</div><div class="bar"><i style="width:${v*100}%"></i></div>`).join('')}</div>`;
+$('go').onclick=async()=>{const f=new FormData();if($('img').files[0])f.append('image',$('img').files[0]);if($('aud').files[0])f.append('audio',$('aud').files[0]);if($('txt').value)f.append('text',$('txt').value);
+const r=await fetch('/api/predict',{method:'POST',body:f});const d=await r.json();if(!r.ok){$('res').innerHTML=`<div class="card w">${d.detail}</div>`;return}
+$('res').innerHTML=(d.combined?box('Combined (late fusion)',d.combined)+(d.modalities_disagree?'<p class="w">Modalities disagree - treat the combined result with caution.</p>':''):'')
++'<div class="g">'+Object.entries(d.modalities).map(([m,o])=>box(m,o)).join('')+'</div><p class="mu">'+d.caveats.join('<br>')+'</p>'};
+</script></body></html>

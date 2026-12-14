@@ -1,0 +1,126 @@
+{
+  "single": {
+    "image": {
+      "cv_macro_f1": {
+        "LogReg": 0.9032021090980639,
+        "SVM": 0.9133950668779912,
+        "KNN": 0.9237419266137826,
+        "RandomForest": 0.9415103875601658
+      },
+      "best": "RandomForest",
+      "test_macro_f1": 0.949615975422427,
+      "test_balanced_acc": 0.9500000000000001,
+      "confusion": [
+        [
+          29,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          26,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "audio": {
+      "cv_macro_f1": {
+        "LogReg": 1.0,
+        "SVM": 1.0,
+        "KNN": 1.0,
+        "RandomForest": 1.0
+      },
+      "best": "LogReg",
+      "test_macro_f1": 1.0,
+      "test_balanced_acc": 1.0,
+      "confusion": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "text": {
+      "cv_macro_f1": {
+        "LogReg": 0.956475421190554,
+        "SVM": 0.9531380986481124,
+        "KNN": 0.9147667262209672,
+        "RandomForest": 0.9480779364093735
+      },
+      "best": "LogReg",
+      "test_macro_f1": 0.9797506271854042,
+      "test_balanced_acc": 0.9792592592592593,
+      "confusion": [
+        [
+          43,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          53,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          49,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          51
+        ]
+      ]
+    }
+  },
+  "late_fusion_simulated": {
+    "all_three": 1.0,
+    "no_image": 1.0,
+    "no_audio": 0.985020944479595,
+    "no_text": 1.0,
+    "image_only": 0.9517085771510025,
+    "audio_only": 1.0,
+    "text_only": 0.9784391220968999,
+    "noisy_image_sigma_0.5": 1.0
+  },
+  "note": "Synthetic data; fusion test pairs same-label samples from SEPARATE datasets (not synchronized). Optimistic by construction - re-run on real data."
+}
